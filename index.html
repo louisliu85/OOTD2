@@ -473,7 +473,7 @@
                 Promise.all([fetchDatabase, fetchLookbook])
                     .then(() => setIsDbLoading(false))
                     .catch(err => {
-                        console.error("載入發生致命錯誤：", err);
+                        console.error("載入發生嚴重錯誤：", err);
                         setDbFatalError(true);
                         setIsDbLoading(false);
                     });
@@ -784,7 +784,7 @@
                 return (
                     <div className="h-[100dvh] w-full max-w-md mx-auto flex flex-col items-center justify-center relative z-10 transition-colors duration-500">
                         <div className="animate-spin rounded-full h-14 w-14 border-b-4 border-t-4 border-blue-600 dark:border-[#7affa6] mb-5"></div>
-                        <p className="text-gray-500 dark:text-white/80 text-sm font-bold tracking-widest animate-pulse">載入裝備資料中...</p>
+                        <p className="text-gray-500 dark:text-white/80 text-sm font-bold tracking-widest animate-pulse">載入中...</p>
                     </div>
                 );
             }
@@ -880,7 +880,7 @@
                                                 return (
                                                     <div key={productId} className="flex-shrink-0 w-36 bg-white dark:bg-black/20 rounded-2xl border border-gray-100 dark:border-white/20 overflow-hidden flex flex-col snap-start transition-colors">
                                                         <div className="w-full aspect-square bg-gray-50 dark:bg-white/95 relative flex items-center justify-center overflow-hidden">
-                                                            <img src={itemInfo.img} className="w-[85%] h-[85%] object-contain mix-blend-multiply dark:mix-blend-darken" onError={(e) => { e.target.src = 'https://placehold.co/400x400/eeeeee/999999?text=無圖片'; }} />
+                                                            <img src={itemInfo.img} className="w-[100%] h-[100%] object-contain mix-blend-multiply dark:mix-blend-darken" onError={(e) => { e.target.src = 'https://placehold.co/400x400/eeeeee/999999?text=無圖片'; }} />
                                                         </div>
                                                         <div className="p-3 flex flex-col flex-1 border-t border-gray-50 dark:border-white/10">
                                                             <h4 className="text-[11px] font-bold text-gray-800 dark:text-white line-clamp-2 leading-snug mb-1">{itemInfo.name}</h4>
@@ -1116,7 +1116,7 @@
                                 </button>
                                 <div className="text-center w-full px-2">
                                     <h1 className="text-[15px] font-black text-gray-800 dark:text-white tracking-widest uppercase">登山健行裝備型錄</h1>
-                                    <p className="text-[10px] text-blue-600 dark:text-[#7affa6] font-bold mt-1 tracking-widest">
+                                    <p className="text-[10px] text-blue-600 dark:text-[#7affa6] font-bold mt-1 tracking-normal">
                                         {catalogScenario === 'all' ? '通用' : scenarioTips[catalogScenario].title.split(' ')[1].split('【')[0]} | {catalogGenders.length === 3 ? '全部對象' : catalogGenders.map(g => g === 'men' ? '男' : g === 'women' ? '女' : '兒童').sort((a,b) => {
                                             const order = {'men': 0, 'women': 1, 'kids': 2};
                                             return order[a] - order[b];
