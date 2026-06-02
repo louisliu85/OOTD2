@@ -26,6 +26,11 @@
                             50: '#edf0fd', 100: '#dfe4fa', 200: '#c5cbf6', 300: '#9eaaf0',
                             400: '#7281e8', 500: '#4f5bdd', 600: '#3643ba', 700: '#2c35a6',
                             800: '#262d87', 900: '#242a6c',
+                        },
+                        neon: {
+                            blue: '#12c2e9',
+                            purple: '#c471ed',
+                            pink: '#f64f59'
                         }
                     }
                 }
@@ -221,7 +226,7 @@
             };
 
             return (
-                <div className={`flex-1 min-h-0 max-h-[120px] flex rounded-2xl transition-all overflow-hidden border-2
+                <div className={`flex-1 min-h-[90px] max-h-[105px] flex rounded-2xl transition-all overflow-hidden border-2
                     ${isLocked ? (
                         currentItem?.isOwned ? 'bg-gray-50 border-gray-300 dark:bg-white/10 dark:border-white/30' : 
                         currentItem?.isCart ? 'bg-amber-50 border-amber-400 dark:bg-amber-500/20 dark:border-amber-400/50' : 
@@ -242,52 +247,52 @@
                                 />
                                 {!isSpinning && !isLocked && (
                                     <React.Fragment>
-                                        <button onClick={handlePrev} className={`absolute left-1 w-6 h-6 bg-white/80 hover:bg-white dark:bg-black/30 dark:hover:bg-black/60 rounded-full flex items-center justify-center text-gray-600 dark:text-white transition-all duration-500 ${navVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}><ChevronLeftIcon /></button>
-                                        <button onClick={handleNext} className={`absolute right-1 w-6 h-6 bg-white/80 hover:bg-white dark:bg-black/30 dark:hover:bg-black/60 rounded-full flex items-center justify-center text-gray-600 dark:text-white transition-all duration-500 ${navVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}><ChevronRightIcon /></button>
+                                        <button onClick={handlePrev} className={`absolute left-0.5 w-5 h-5 bg-white/80 hover:bg-white dark:bg-black/30 dark:hover:bg-black/60 rounded-full flex items-center justify-center text-gray-600 dark:text-white transition-all duration-500 ${navVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}><ChevronLeftIcon /></button>
+                                        <button onClick={handleNext} className={`absolute right-0.5 w-5 h-5 bg-white/80 hover:bg-white dark:bg-black/30 dark:hover:bg-black/60 rounded-full flex items-center justify-center text-gray-600 dark:text-white transition-all duration-500 ${navVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}><ChevronRightIcon /></button>
                                     </React.Fragment>
                                 )}
                                 {currentItem.isOwned && (
-                                    <div className="absolute inset-0 bg-gray-900/60 flex items-center justify-center text-white text-[10px] font-bold">✅ 已擁有</div>
+                                    <div className="absolute inset-0 bg-gray-900/60 flex items-center justify-center text-white text-[8px] font-bold">✅ 已擁有</div>
                                 )}
                                 {currentItem.isCart && (
-                                    <div className="absolute inset-0 bg-amber-900/50 flex items-center justify-center text-white text-[10px] font-bold">❤️ 待購清單</div>
+                                    <div className="absolute inset-0 bg-amber-900/50 flex items-center justify-center text-white text-[8px] font-bold">❤️ 待購清單</div>
                                 )}
-                                {!isPresetItem && <div className={`absolute bottom-1 right-1 bg-black/50 dark:bg-black/60 text-white text-[8px] px-1.5 py-0.5 rounded transition-opacity duration-500 ${navVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>{selectedIndex + 1}/{items.length}</div>}
+                                {!isPresetItem && <div className={`absolute bottom-0.5 right-1 bg-black/50 dark:bg-black/60 text-white text-[7.5px] px-1.5 py-0.5 rounded transition-opacity duration-500 ${navVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>{selectedIndex + 1}/{items.length}</div>}
                             </React.Fragment>
                         ) : (
-                            <div className="text-[10px] text-gray-400 dark:text-white/60 text-center font-bold">無商品</div>
+                            <div className="text-[9px] text-gray-400 dark:text-white/60 text-center font-bold">無商品</div>
                         )}
                     </div>
 
-                    <div className="flex-1 pt-2 pb-2 px-3 flex flex-col min-w-0 bg-transparent">
-                        <div className="flex justify-between items-center mb-1">
+                    <div className="flex-1 py-1.5 px-2 flex flex-col min-w-0 bg-transparent">
+                        <div className="flex justify-between items-center mb-0.5">
                             <div className="flex items-center space-x-1.5 overflow-hidden">
-                                <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded flex-shrink-0 
+                                <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded flex-shrink-0 
                                     ${currentItem?.isOwned ? 'bg-gray-200 text-gray-600 dark:bg-white/20 dark:text-white' : 
                                     currentItem?.isCart ? 'bg-amber-100 text-amber-700 dark:bg-amber-400/30 dark:text-amber-200' : 
                                     'bg-blue-50 text-blue-600 dark:bg-[#7affa6]/20 dark:text-[#7affa6]'}`}>
                                     {categoryLabels[category]}
                                 </span>
                                 {!currentItem?.id?.startsWith('own-') && (
-                                    <span className="text-[9px] text-gray-400 dark:text-white/60 font-sans truncate">{currentItem?.id || '----'}</span>
+                                    <span className="text-[8px] text-gray-400 dark:text-white/60 font-sans truncate">{currentItem?.id || '----'}</span>
                                 )}
                             </div>
-                            <button onClick={onToggleLock} disabled={isSpinning || !currentItem} className={`p-1.5 -mr-1.5 rounded-full transition-colors flex-shrink-0 focus:outline-none 
+                            <button onClick={onToggleLock} disabled={isSpinning || !currentItem} className={`p-1 -mr-1 rounded-full transition-colors flex-shrink-0 focus:outline-none 
                                 ${isLocked ? 'text-orange-500 bg-orange-50 dark:text-[#7affa6] dark:bg-[#7affa6]/20' : 
                                 'text-gray-400 hover:bg-gray-100 dark:text-white/60 dark:hover:bg-white/10'} disabled:opacity-50`} title="鎖定/解除鎖定">
-                                {isLocked ? <LockIcon /> : <UnlockIcon />}
+                                <LockIcon width="12" height="12" />
                             </button>
                         </div>
 
-                        <div className="mb-1 flex-1">
-                            <h4 className="text-[12px] font-bold text-gray-800 dark:text-white line-clamp-2 leading-snug tracking-wide">{currentItem?.name || '---'}</h4>
+                        <div className="flex-1 flex flex-col justify-center">
+                            <h4 className="text-[10.5px] font-bold text-gray-800 dark:text-white line-clamp-2 leading-tight tracking-wide">{currentItem?.name || '---'}</h4>
                         </div>
 
-                        <div className="flex justify-between items-end mt-auto pb-0.5">
+                        <div className="flex justify-between items-center mt-auto pb-0.5">
                             {currentItem?.isOwned ? (
-                                <span className="text-[11px] font-black text-gray-400 dark:text-white/70 font-sans tracking-tighter">免算錢</span>
+                                <span className="text-[10px] font-black text-gray-400 dark:text-white/70 font-sans tracking-tighter">免算錢</span>
                             ) : (
-                                <span className={`text-[15px] font-black font-price tracking-tighter leading-none 
+                                <span className={`text-[15px] font-black font-price tracking-tighter leading-normal 
                                     ${currentItem?.isCart ? 'text-amber-600 dark:text-amber-300' : 'text-gray-900 dark:text-white'}`}>
                                     ${(currentItem?.price || 0).toLocaleString()}
                                 </span>
@@ -297,7 +302,7 @@
                                     href={`https://www.decathlon.tw/${currentItem.id}/1769`} 
                                     target="_blank" 
                                     rel="noopener noreferrer" 
-                                    className="text-[9px] bg-blue-50 text-blue-600 border border-blue-100 hover:bg-blue-600 hover:text-white dark:bg-white/10 dark:border-transparent dark:text-white dark:hover:bg-white/20 px-2 py-1 rounded transition-colors flex items-center space-x-1 whitespace-nowrap focus:outline-none"
+                                    className="text-[8px] bg-blue-50 text-blue-600 border border-blue-100 hover:bg-blue-600 hover:text-white dark:bg-white/10 dark:border-transparent dark:text-white dark:hover:bg-white/20 px-1.5 py-0.5 rounded transition-colors flex items-center space-x-1 whitespace-nowrap focus:outline-none"
                                 >
                                     <span>官網連結</span>
                                     <ExternalLinkIcon />
@@ -473,7 +478,7 @@
                 Promise.all([fetchDatabase, fetchLookbook])
                     .then(() => setIsDbLoading(false))
                     .catch(err => {
-                        console.error("載入發生嚴重錯誤：", err);
+                        console.error("載入發生致命錯誤：", err);
                         setDbFatalError(true);
                         setIsDbLoading(false);
                     });
@@ -520,7 +525,7 @@
                     newPresets.push({
                         category: cat,
                         id: genericId,
-                        name: "已自備 / 無需推薦",
+                        name: "🙋‍♂️ 已自備 / 無需推薦",
                         type: 'owned',
                         realPrice: 0
                     });
@@ -747,7 +752,7 @@
                         
                         <div className="absolute top-1.5 bottom-1.5 left-1.5 w-[calc(33.333%-4px)] pointer-events-none transition-transform duration-300 ease-out"
                              style={{ transform: `translateX(${activeIndex * 100}%)` }}>
-                            <div className="h-full w-full bg-white dark:bg-white/10 border border-gray-100 dark:border-white/20 rounded-full" />
+                            <div className="h-full w-full bg-white dark:bg-white/10 border border-gray-100 dark:border-white/20 rounded-full shadow-sm" />
                         </div>
 
                         <button onClick={() => setView('magazine')} className="relative z-10 flex-1 flex flex-col items-center justify-center transition-colors duration-300 focus:outline-none text-gray-500 dark:text-white/70 hover:text-gray-700 dark:hover:text-white">
@@ -859,7 +864,7 @@
                         <div className="flex-1 overflow-y-auto no-scrollbar pb-28 px-4 pt-6" onScroll={handleScroll}>
                             {lookbookData.length > 0 ? lookbookData.map(look => (
                                 <div key={look.id} className="mb-8 bg-white dark:bg-black/20 rounded-3xl overflow-hidden pb-6 border border-gray-100 dark:border-white/10 transition-colors duration-500">
-                                    <div className="w-full aspect-[1/1.2] bg-gray-100 dark:bg-black/20 relative overflow-hidden">
+                                    <div className="w-full aspect-[1/1.414] bg-gray-100 dark:bg-black/20 relative overflow-hidden">
                                         <img src={look.coverImg} alt={look.title} className="w-full h-full object-cover opacity-100 dark:opacity-90" />
                                         <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/70 dark:from-black/80 to-transparent p-5 pt-6">
                                             <h2 className="text-2xl font-black text-white tracking-wide">{look.title}</h2>
@@ -871,7 +876,7 @@
 
                                     <div className="mt-6 pl-5">
                                         <h3 className="text-xs font-bold text-gray-500 dark:text-white/80 uppercase tracking-widest mb-4 flex items-center">
-                                            <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-[#7affa6] mr-2"></span>包含以下裝備：
+                                            <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-[#7affa6] mr-2"></span>此穿搭包含以下商品：
                                         </h3>
                                         <div className="flex space-x-4 overflow-x-auto no-scrollbar pb-4 pr-5 snap-x">
                                             {look.productIds.map(productId => {
@@ -887,7 +892,7 @@
                                                             <p className="text-[9px] text-gray-400 dark:text-white/60 font-sans mb-1.5">{itemInfo.id}</p>
                                                             <p className="text-[14px] font-black text-gray-900 dark:text-[#7affa6] font-price tracking-tighter mb-3">${(itemInfo.price || 0).toLocaleString()}</p>
                                                             <a href={`https://www.decathlon.tw/${itemInfo.id}/1769`} target="_blank" rel="noopener noreferrer" className="mt-auto block text-center text-[10px] bg-gray-100 text-gray-600 hover:bg-blue-600 hover:text-white dark:bg-white/10 dark:text-white dark:hover:bg-white/30 py-2 rounded-lg font-bold transition-all focus:outline-none border border-transparent dark:border-white/10">
-                                                                查看詳情
+                                                                查看商品詳情
                                                             </a>
                                                         </div>
                                                     </div>
@@ -938,7 +943,7 @@
                             </button>
                             <div className="text-center w-full px-2">
                                 <h1 className="text-[15px] font-black text-gray-800 dark:text-white tracking-widest uppercase">登山健行裝備拉霸機</h1>
-                                <p className="text-[10px] text-blue-600 dark:text-[#7affa6] font-bold mt-1 tracking-normal">你的凹逗穿搭好幫手</p>
+                                <p className="text-[10px] text-blue-600 dark:text-[#7affa6] font-bold mt-1 tracking-widest">你的凹逗穿搭好幫手</p>
                             </div>
                             <FeedbackHeaderBtn />
                         </div>
@@ -948,7 +953,7 @@
                             <div className="bg-white border border-gray-100 dark:bg-black/20 dark:border-white/10 p-5 rounded-2xl relative overflow-hidden transition-colors duration-500">
                                 <div className="hidden dark:block absolute top-0 right-0 w-24 h-24 bg-[#7affa6] rounded-full filter blur-[40px] opacity-10"></div>
                                 <h2 className="text-[12px] font-bold text-gray-800 dark:text-white mb-4 flex justify-between items-end relative z-10">
-                                    <span className="flex items-center tracking-widest">預算設定</span>
+                                    <span className="flex items-center tracking-widest">新購裝備預算</span>
                                     <span className="text-blue-600 dark:text-[#7affa6] font-price font-black text-lg">${budget.toLocaleString()}</span>
                                 </h2>
                                 <input type="range" min="500" max="50000" step="100" value={budget} onChange={(e) => setBudget(Number(e.target.value))} className="w-full relative z-10" />
@@ -987,9 +992,9 @@
                             </div>
 
                             <div className="bg-white border border-gray-100 dark:bg-black/20 dark:border-white/10 p-5 rounded-2xl transition-colors duration-500">
-                                <h2 className="text-[12px] font-bold text-gray-800 dark:text-white mb-2 tracking-widest">裝備篩選清單</h2>
+                                <h2 className="text-[12px] font-bold text-gray-800 dark:text-white mb-2 tracking-widest">你需要哪些裝備建議呢？</h2>
                                 <p className="text-[10px] text-gray-400 dark:text-white/70 mb-4 leading-relaxed transition-colors">
-                                    若您已自備或不需要某項裝備，請點擊取消勾選，系統配對時將自動跳過且不計入預算。
+                                    預設提供全套裝備建議。若您已自備或不需要某項裝備，請點擊取消勾選，系統配對時將自動跳過且不計入預算。
                                 </p>
                                 
                                 <div className="flex flex-wrap gap-2 mb-4">
@@ -1116,7 +1121,7 @@
                                 </button>
                                 <div className="text-center w-full px-2">
                                     <h1 className="text-[15px] font-black text-gray-800 dark:text-white tracking-widest uppercase">登山健行裝備型錄</h1>
-                                    <p className="text-[10px] text-blue-600 dark:text-[#7affa6] font-bold mt-1 tracking-normal">
+                                    <p className="text-[10px] text-blue-600 dark:text-[#7affa6] font-bold mt-1 tracking-widest">
                                         {catalogScenario === 'all' ? '通用' : scenarioTips[catalogScenario].title.split(' ')[1].split('【')[0]} | {catalogGenders.length === 3 ? '全部對象' : catalogGenders.map(g => g === 'men' ? '男' : g === 'women' ? '女' : '兒童').sort((a,b) => {
                                             const order = {'men': 0, 'women': 1, 'kids': 2};
                                             return order[a] - order[b];
@@ -1217,8 +1222,8 @@
                             <ArrowLeftIcon />
                         </button>
                         <div className="text-center w-full px-2">
-                            <h1 className="text-[15px] font-black text-gray-800 dark:text-white tracking-widest uppercase">登山健行裝備拉霸機</h1>
-                            <p className="text-[10px] text-blue-600 dark:text-[#7affa6] font-bold mt-1 tracking-normal">
+                            <h1 className="text-[15px] font-black text-gray-800 dark:text-white tracking-widest uppercase">專屬裝備拉霸機</h1>
+                            <p className="text-[10px] text-blue-600 dark:text-[#7affa6] font-bold mt-1 tracking-widest">
                                 ${budget.toLocaleString()} | {targetGender==='all'?'不拘':targetGender==='men'?'男':targetGender==='women'?'女':'童'} | { } 
                                 {scenario==='all'?'通用':scenarioTips[scenario].title.split(' ')[1].split('【')[0]}
                             </p>
@@ -1226,7 +1231,7 @@
                         <FeedbackHeaderBtn />
                     </div>
 
-                    <div className="flex-1 flex flex-col px-4 py-4 gap-3 overflow-y-auto no-scrollbar z-10 pb-40" onScroll={handleScroll}>
+                    <div className="flex-1 flex flex-col px-4 py-3 gap-2 overflow-y-auto no-scrollbar z-10 pb-40" onScroll={handleScroll}>
                         {filteredDb && categoryOrder.map((cat) => (
                             <SlotItem 
                                 key={cat} category={cat} items={filteredDb[cat]}
@@ -1250,19 +1255,19 @@
                     <div key="slot-control-bar" className={`slide-up-enter absolute left-1/2 -translate-x-1/2 w-[92%] bg-white border border-gray-200 dark:bg-white/5 dark:backdrop-blur-xl dark:border-white/20 rounded-3xl p-4 z-40 flex justify-between items-center transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${isNavVisible ? 'bottom-[95px]' : 'bottom-6'}`}>
                         <div className="flex flex-col items-start flex-1 pr-3">
                             <span className="text-[10px] font-bold text-gray-500 dark:text-white/70 uppercase tracking-widest mb-1.5">目前搭配總金額</span>
-                            <span className={`text-[26px] font-black font-price tracking-tighter transition-colors leading-none 
+                            <span className={`text-[26px] font-black font-price tracking-tighter transition-colors leading-normal 
                                 ${isOverBudget ? 'text-red-500 dark:text-red-400' : 'text-gray-900 dark:text-white'}`}>
                                 ${currentTotal.toLocaleString()}
                             </span>
                             
                             {isOverBudget && (
-                                <span className="text-[10px] font-bold text-red-500 bg-red-50 dark:text-red-400 dark:bg-red-400/10 px-2 py-0.5 rounded mt-2 animate-pulse tracking-widest">
+                                <span className="text-[10px] font-bold text-red-500 bg-red-50 dark:text-red-400 dark:bg-red-400/10 px-2 py-0.5 rounded mt-1 animate-pulse tracking-normal">
                                     超出預算 ${(currentTotal - budget).toLocaleString()}
                                 </span>
                             )}
                             
                             {ownedCount > 0 && !isOverBudget && (
-                                <span className="text-[9px] text-blue-600 bg-blue-50 dark:text-[#7affa6] dark:bg-[#7affa6]/10 px-2 py-0.5 rounded mt-2 font-medium tracking-widest">
+                                <span className="text-[9px] text-blue-600 bg-blue-50 dark:text-[#7affa6] dark:bg-[#7affa6]/10 px-2 py-0.5 rounded mt-1 font-medium tracking-normal">
                                     已扣除自備裝備
                                 </span>
                             )}
