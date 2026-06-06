@@ -924,6 +924,21 @@
                             <div className="mt-4 mb-8 text-[10px] text-gray-400 dark:text-white/60 text-center leading-relaxed transition-colors">
                                 此頁推薦內容僅供參考，實際商品與價格以現場為準。<br/>最後更新日期：{updateDate}
                             </div>
+                            
+                            {/* --- 計數器區塊 START --- */}
+                            <div className="flex items-center justify-center space-x-1.5 pb-8 opacity-60 hover:opacity-100 transition-opacity text-[10px] font-bold text-gray-400 dark:text-white/60">
+                                <span>累積觀看</span>
+                                {/* 移除了 <a> 標籤，並加上 pointer-events-none 徹底禁用點擊 */}
+                                <img 
+                                    src="https://www.hitwebcounter.com/counter/counter.php?page=21502581&style=0007&nbdigits=6&type=ip" 
+                                    alt="view counter" 
+                                    decoding="async" 
+                                    className="border-0 h-3.5 w-auto object-contain pointer-events-none" 
+                                />
+                                <span>次</span>
+                            </div>
+                            {/* --- 計數器區塊 END --- */}
+
                         </div>
 
                         {renderBottomNav()}
